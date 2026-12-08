@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyline Defense 2035 | 3D Arcade Air Combat</title>
+  <meta name="description" content="A 3D arcade air-combat game for iPhone. Fly ten missions, switch views mid-flight, and paint your fighter between sorties.">
+  <link rel="canonical" href="https://hefengxinyue-hue.github.io/skyline-defense-2035/">
+  <meta property="og:title" content="Skyline Defense 2035">
+  <meta property="og:description" content="Fly ten missions in a 3D pixel-art arcade shooter.">
+  <meta property="og:image" content="https://hefengxinyue-hue.github.io/skyline-defense-2035/skyline-cover.png">
+  <meta name="theme-color" content="#101b23">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #f6f1e8;
+      background: #101b23;
+      --muted: #b7c7cc;
+      --accent: #ffcc85;
+      --border: #425460;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 80% 0%, #23404e 0, transparent 42rem), #101b23;
+    }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: min(73rem, 100% - 3rem); margin-inline: auto; }
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .65rem 1.5rem;
+      padding-block: 1.25rem;
+    }
+    .brand { font-weight: 800; text-decoration: none; letter-spacing: .035em; }
+    nav, .footer-links { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; }
+    nav a, footer a { color: var(--muted); font-size: .9rem; }
+    .cover {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      box-shadow: 0 20px 55px #07101880;
+    }
+    .cover img { width: 100%; max-height: 68vh; object-fit: cover; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+      align-items: start;
+      gap: 1.25rem 2.75rem;
+      padding-block: clamp(2rem, 5vw, 3.75rem);
+    }
+    .intro .platform {
+      margin: 0 0 .65rem;
+      color: var(--accent);
+      font-size: .84rem;
+      font-weight: 750;
+      letter-spacing: .085em;
+      text-transform: uppercase;
+    }
+    .intro h2 {
+      margin: 0;
+      max-width: 16ch;
+      font-size: clamp(2rem, 5.1vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -.047em;
+      text-wrap: balance;
+    }
+    .intro .summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      line-height: 1.7;
+    }
+    .gameplay {
+      border-top: 1px solid var(--border);
+      padding-top: clamp(1.5rem, 3vw, 2.25rem);
+      scroll-margin-top: 1rem;
+    }
+    .gameplay h2, .daily h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      letter-spacing: -.02em;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    figure {
+      overflow: hidden;
+      margin: 0;
+      background: #192731;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+    }
+    figure img {
+      width: 100%;
+      aspect-ratio: 9/14;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    figcaption { padding: 1rem 1.15rem 1.25rem; }
+    figcaption strong { display: block; margin-bottom: .35rem; color: var(--accent); }
+    figcaption p, .daily p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .daily {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: .5rem 1.5rem;
+      margin-block: clamp(1.5rem, 5vw, 3.25rem);
+      padding: 1.25rem;
+      border-left: 2px solid var(--accent);
+      background: #192731;
+    }
+    .daily h2 { margin: 0; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem 1.5rem;
+      padding-block: 1.25rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    footer p { margin: 0; }
+
+    @media (max-width: 46rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .intro { grid-template-columns: 1fr; }
+      .intro h2 { max-width: 23ch; }
+      figcaption { padding: .75rem; }
+    }
+    @media (max-width: 34rem) {
+      .gallery { grid-template-columns: 1fr; }
+      figure { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
+      figcaption { padding: .9rem; }
+      .daily { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header wrap">
+    <a class="brand" href="#top">Skyline Defense 2035</a>
+    <nav aria-label="Main navigation">
+      <a href="#gameplay">Gameplay</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1 class="sr-only">Skyline Defense 2035</h1>
+    <div class="cover">
+      <img src="skyline-cover.png" alt="A fighter jet flies low over a pixel-art island chain." width="1920" height="1080" fetchpriority="high">
+    </div>
+    <section class="intro" aria-labelledby="overview">
+      <div>
+        <p class="platform">3D arcade air combat for iPhone</p>
+        <h2 id="overview">Fly ten missions. Make the fighter your own.</h2>
+      </div>
+      <p class="summary">Take on enemy squadrons and stage-ending bosses in a portrait arcade shooter with pixel-art visuals. Drag to steer and switch camera views mid-flight, then spend the gold you earn to customize your fighter. Free to play with ads and no in-app purchases.</p>
+    </section>
+
+    <section class="gameplay" id="gameplay" aria-labelledby="gameplay-title">
+      <h2 id="gameplay-title">Gameplay</h2>
+      <div class="gallery">
+        <figure>
+          <img src="rear-view.png" alt="Third-person gameplay as a pink fighter dives toward an enemy over the islands." width="540" height="960" loading="lazy">
+          <figcaption>
+            <strong>Switch views in flight</strong>
+            <p>Cycle between rear, overhead and arcade camera views while you fight.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="volcano-boss.jpg" alt="A boss battle above a volcanic landscape." width="570" height="1240" loading="lazy">
+          <figcaption>
+            <strong>Fight a boss in every stage</strong>
+            <p>Use bombs and special attacks to clear formations and take down bosses.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="paint-shop.png" alt="The Paint Shop shows a fighter design, color swatches and drawing tools." width="540" height="960" loading="lazy">
+          <figcaption>
+            <strong>Paint your fighter</strong>
+            <p>Draw custom paint designs in the Paint Shop. Finish the campaign to unlock a second run and Luna's Wardrobe.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <aside class="daily" aria-labelledby="daily-title">
+        <h2 id="daily-title">Daily Bonus</h2>
+        <p>Claim a daily reward from the title screen. An optional video can double the reward when available. You can play without creating an account.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Skyline Defense 2035</p>
+    <div class="footer-links">
+      <a href="privacy/">Privacy Policy</a>
+      <a href="mailto:hefengxinyue@gmail.com?subject=Skyline%20Defense%202035%20Support">Contact the developer</a>
+    </div>
+  </footer>
+</body>
+</html>
