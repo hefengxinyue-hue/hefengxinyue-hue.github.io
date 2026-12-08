@@ -61,7 +61,6 @@ h1 span { display: block; }
 .lead { max-width: 31rem; margin: 0; color: #d2dbe1; font-size: 1.035rem; line-height: 1.75; }
 .button {
   display: inline-block;
-  margin-top: 1.8rem;
   padding: .78rem 1.1rem;
   background: #f7ae84;
   color: #22160e;
@@ -71,6 +70,19 @@ h1 span { display: block; }
 }
 .button:hover { background: #f8c2a2; color: #22160e; }
 
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.3rem; margin-top: 1.8rem; }
+.hero-actions a:not(.button) { color: #d2dbe1; font-weight: 650; }
+.hero-actions a:not(.button):hover { color: var(--accent); }
+.trailer { padding-top: clamp(2.75rem, 8vw, 6rem); scroll-margin-top: 1rem; }
+.trailer-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #05090c;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+}
 .gameplay { padding-block: clamp(2.75rem, 8vw, 6rem); scroll-margin-top: 1rem; }
 h2 { margin-bottom: 1.45rem; font-size: clamp(2.35rem, 4.4vw, 4.3rem); letter-spacing: -.04em; line-height: 1.07; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
