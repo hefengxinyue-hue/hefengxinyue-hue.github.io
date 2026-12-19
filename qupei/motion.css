@@ -29,9 +29,13 @@
 
 body[data-page=Main] h1 span{animation:qp-wobble 2.6s ease-in-out infinite}
 body[data-page=Profile] svg[width="358"] circle:nth-of-type(1){animation:qp-slideL .8s .15s cubic-bezier(.2,.9,.3,1.2) backwards}
+body[data-page=ProfileFriend] svg[width="358"] circle:nth-of-type(1){animation:qp-slideL .8s .15s cubic-bezier(.2,.9,.3,1.2) backwards}
 body[data-page=Profile] svg[width="358"] circle:nth-of-type(2){animation:qp-slideR .8s .15s cubic-bezier(.2,.9,.3,1.2) backwards}
+body[data-page=ProfileFriend] svg[width="358"] circle:nth-of-type(2){animation:qp-slideR .8s .15s cubic-bezier(.2,.9,.3,1.2) backwards}
 body[data-page=Profile] svg[width="358"] path{animation:qp-fade .35s .85s backwards}
+body[data-page=ProfileFriend] svg[width="358"] path{animation:qp-fade .35s .85s backwards}
 body[data-page=Profile] svg[width="358"] ~ div{animation:qp-pop .45s 1s backwards}
+body[data-page=ProfileFriend] svg[width="358"] ~ div{animation:qp-pop .45s 1s backwards}
 body[data-page=Stealth] svg[width="220"] circle[stroke-dasharray]{transform-origin:110px 110px;animation:qp-spin 40s linear infinite}
 body[data-page=Stealth] svg[width="220"] circle[r="76"]{animation-direction:reverse;animation-duration:28s}
 body[data-page=Stealth] svg[width="220"] rect,body[data-page=Stealth] svg[width="220"] circle[fill="#FFD83D"],body[data-page=Stealth] svg[width="220"] path{animation:qp-breathe 2.2s ease-in-out infinite alternate}
