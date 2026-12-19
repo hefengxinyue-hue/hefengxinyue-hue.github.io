@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>拉黑与投诉 · 趣配原型</title>
+<style>
+html{background:#0F0A1F}
+body{margin:0;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;color:#1B1235;display:flex;flex-direction:column;align-items:center}
+a{color:#6A35FF;text-decoration:none}a:hover{color:#4E1FD6}
+button,textarea,input{font-family:inherit}
+.qp-top{width:390px;box-sizing:border-box;padding:10px 4px;display:flex;justify-content:space-between;font-size:13px}
+.qp-top a{color:#CFC6EC}
+@media (max-width:500px){.qp-top{display:none}}
+
+</style>
+<link rel="stylesheet" href="motion.css">
+</head>
+<body data-page="Actions">
+<div class="qp-top"><a href="index.html">‹ 全部页面</a><span style="color:#8E86A8">拉黑与投诉</span></div>
+<div class="qp-screen" style="width: 390px; height: 844px; box-sizing: border-box; background: #2E2350; position: relative; overflow: hidden">
+<div style="padding: 110px 20px 0; display: flex; gap: 14px; align-items: center"><div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 17px; background: #FFC2D6; color: #1B1235; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; flex: none">柚</div><div style="font-size: 18px; font-weight: 700; color: #FFFFFF">阿柚</div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #F3EEFF; border-radius: 24px 24px 0 0; padding: 20px 16px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; font-weight: 700">拉黑 阿柚</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5E5678">拉黑后，你们互相看不到对方，也无法交流，并自动互相取消关注。之后可以在「设置 › 黑名单」里取消。</p><a href="Blocklist.html" style="height: 48px; box-sizing: border-box; border-radius: 24px; border: 1px solid #1B1235; color: #1B1235; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">确认拉黑</a></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; font-weight: 700">投诉 阿柚</h2><div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14px; border: 1px solid #CFC5EA; background: #FFFFFF; color: #1B1235">骚扰或辱骂</button><button type="button" aria-pressed="true" style="height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14px; border: 0; background: #1B1235; color: #FFFFFF; font-weight: 700">广告引流</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14px; border: 1px solid #CFC5EA; background: #FFFFFF; color: #1B1235">虚假资料</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14px; border: 1px solid #CFC5EA; background: #FFFFFF; color: #1B1235">色情低俗</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14px; border: 1px solid #CFC5EA; background: #FFFFFF; color: #1B1235">诈骗</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14px; border: 1px solid #CFC5EA; background: #FFFFFF; color: #1B1235">其他</button></div><label for="why" style="font-size: 13px; color: #5E5678">补充说明，选填</label><textarea id="why" rows="2" placeholder="发生了什么？可以附上聊天截图" style="border: 1px solid #CFC5EA; border-radius: 14px; padding: 10px 12px; font-size: 15px; line-height: 1.5; resize: none; outline: 0"></textarea><button type="button" style="height: 48px; border-radius: 24px; border: 0; background: #6A35FF; color: #FFFFFF; font-size: 15px; font-weight: 700">提交投诉</button><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5E5678">管理员审核后，会把处理结果通知你。对方不会知道是谁投诉的。</p></div>
+<a href="Profile.html" style="height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #1B1235">取消</a>
+</div>
+</div>
+
+<script src="motion.js"></script>
+</body>
+</html>

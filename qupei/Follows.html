@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>我的搭子 · 关注列表 · 趣配原型</title>
+<style>
+html{background:#0F0A1F}
+body{margin:0;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;color:#1B1235;display:flex;flex-direction:column;align-items:center}
+a{color:#6A35FF;text-decoration:none}a:hover{color:#4E1FD6}
+button,textarea,input{font-family:inherit}
+.qp-top{width:390px;box-sizing:border-box;padding:10px 4px;display:flex;justify-content:space-between;font-size:13px}
+.qp-top a{color:#CFC6EC}
+@media (max-width:500px){.qp-top{display:none}}
+
+</style>
+<link rel="stylesheet" href="motion.css">
+</head>
+<body data-page="Follows">
+<div class="qp-top"><a href="index.html">‹ 全部页面</a><span style="color:#8E86A8">我的搭子 · 关注列表</span></div>
+<div class="qp-screen" style="width: 390px; height: 844px; box-sizing: border-box; background: #F3EEFF; position: relative; overflow: hidden">
+<div style="height: 44px; margin-top: 48px; display: flex; align-items: center; padding: 0 12px; gap: 4px"><a href="Me.html" aria-label="返回" style="width: 40px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1235"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div style="font-size: 17px; font-weight: 700">我的搭子</div></div><div aria-hidden="true" style="position: absolute; top: 54px; right: 12px; width: 87px; height: 32px; box-sizing: border-box; border: 1px solid #CFC5EA; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: space-evenly"><svg width="18" height="6" viewBox="0 0 18 6"><circle cx="3" cy="3" r="2" fill="#1B1235"/><circle cx="9" cy="3" r="3" fill="#1B1235"/><circle cx="15" cy="3" r="2" fill="#1B1235"/></svg><span style="width: 1px; height: 18px; background: #CFC5EA"></span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#1B1235" stroke-width="2.4"/><circle cx="9" cy="9" r="2.2" fill="#1B1235"/></svg></div>
+<div style="padding: 8px 16px 0; display: flex; flex-direction: column; gap: 12px">
+<div role="tablist" style="display: flex; gap: 6px; background: #FFFFFF; border: 2px solid #1B1235; border-radius: 26px; padding: 4px">
+<span id="qp-tabs" style="display: contents"></span>
+</div>
+<p style="margin: 0 4px; font-size: 13px; line-height: 1.55; color: #5E5678"><span id="qp-hint"></span></p>
+<div style="background: #FFFFFF; border: 2px solid #1B1235; border-radius: 20px; padding: 0 14px">
+<div id="qp-people"></div>
+</div>
+<div style="background: #FFD83D; border: 2px solid #1B1235; border-radius: 20px; padding: 12px 14px; transform: rotate(-1deg)"><div style="font-size: 14px; font-weight: 900">关注不等于可以直接聊</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: #3B3157">关注只是把人留在这里，聊天记录删了也能找回。还没聊开的人，仍然要先打一次招呼，等对方回复。</p></div>
+</div>
+</div>
+<script>
+var ROW="<div style=\"display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: {{ p.line }}\"><div aria-hidden=\"true\" style=\"width: 48px; height: 48px; border-radius: 14px; background: {{ p.bg }}; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; flex: none\">{{ p.ch }}</div><div style=\"flex: 1; min-width: 0\"><div style=\"display: flex; align-items: center; gap: 6px\"><span style=\"font-size: 16px; font-weight: 700\">{{ p.name }}</span><span style=\"height: 22px; padding: 0 8px; border-radius: 11px; background: #6A35FF; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center\">{{ p.tag }}</span></div><div style=\"font-size: 12px; color: #5E5678; margin-top: 4px\">{{ p.sub }}</div></div><a href=\"{{ p.href }}\" style=\"height: 44px; padding: 0 14px; box-sizing: border-box; border: 2px solid #1B1235; border-radius: 22px; background: {{ p.btnBg }}; color: #1B1235; display: flex; align-items: center; font-size: 14px; font-weight: 700; white-space: nowrap; flex: none\">{{ p.btn }}</a></div>";
+var tab=0;
+function render(){
+    
+    const labels = ['互相关注 3', '我关注的 5', '关注我的 4'];
+    const hints = ['你们互相关注，并且已经聊开，随时可以发消息。', '你单方面关注的人。对方有新的寻找时，会优先出现在你的结果里。', '关注了你的人。回关后，你们会出现在「互相关注」里。'];
+    const data = [
+      [['柚','#FFC2D6','阿柚','滑板','上次聊天 今天 9:45','发消息','#FFD83D','Chat.dc.html'],['哲','#B8F0D0','阿哲','美食','上次聊天 周三','发消息','#FFD83D','Chat.dc.html'],['周','#BFE3FF','老周','创业交流','上次聊天 12 月 10 日','发消息','#FFD83D','Chat.dc.html']],
+      [['木','#BFE3FF','木木','滑板','已打招呼，等待回复','已关注','#FFFFFF','ChatLocked.dc.html'],['K','#D9C7FF','Kiki','滑板','还没打过招呼','打招呼','#FFD83D','Profile.dc.html'],['L','#FFC2D6','Luna','电影','已互换微信号','已关注','#FFFFFF','Swap.dc.html'],['北','#B8F0D0','小北','滑板','还没打过招呼','打招呼','#FFD83D','Profile.dc.html'],['十','#D9C7FF','十一','跑步','对方向你打了招呼','去回复','#FFD83D','Chat.dc.html']],
+      [['十','#D9C7FF','十一','跑步','12 月 19 日关注了你','已互关','#FFFFFF','Chat.dc.html'],['野','#FFC2D6','野生饭团','美食','12 月 17 日关注了你','回关','#FFD83D','Profile.dc.html'],['R','#BFE3FF','Ray','摄影','12 月 15 日关注了你','回关','#FFD83D','Profile.dc.html'],['七','#B8F0D0','小七','桌游','12 月 11 日关注了你','回关','#FFD83D','Profile.dc.html']]
+    ];
+    
+ document.getElementById("qp-hint").textContent=hints[tab];
+ document.getElementById("qp-tabs").innerHTML=labels.map(function(l,i){return '<button type="button" role="tab" aria-selected="'+(i===tab)+'" data-i="'+i+'" style="flex: 1; height: 44px; border: 0; border-radius: 22px; font-size: 14px; font-weight: 700; padding: 0; background: '+(i===tab?"#1B1235":"transparent")+'; color: '+(i===tab?"#FFD83D":"#1B1235")+'">'+l+'</button>'}).join("");
+ document.getElementById("qp-people").innerHTML=data[tab].map(function(d,i){var v={ch:d[0],bg:d[1],name:d[2],tag:d[3],sub:d[4],btn:d[5],btnBg:d[6],href:d[7].replace(".dc.html",".html"),line:i===0?"0":"1px solid #E3DBF5"};return ROW.replace(/\{\{ p\.(\w+) \}\}/g,function(_,k){return v[k]})}).join("");
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b){tab=+b.dataset.i;render()}});
+render();
+</script>
+<script src="motion.js"></script>
+</body>
+</html>
