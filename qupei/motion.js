@@ -6,6 +6,12 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(s,r){return (r||screen).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||screen).querySelectorAll(s))}
 function byText(sel,t){return $$(sel).filter(function(e){return e.textContent.indexOf(t)>-1}).pop()}
+/* 同一时间只有一个搜索：搜索进行中时，「趣配」只显示结果页 */
+function searching(v){try{if(v===undefined)return sessionStorage.getItem('qp_search')==='1';v?sessionStorage.setItem('qp_search','1'):sessionStorage.removeItem('qp_search')}catch(e){return false}}
+if(page==='Main'&&searching()){location.replace('Results.html');return}
+if(page==='Results'){searching(true);var cancel=$('a[href="Main.html"]:not(nav a)');if(cancel)cancel.addEventListener('click',function(){searching(false)})}
+if(page==='Stealth')searching(false);
+$$('nav a[href="Main.html"]').forEach(function(a){if(searching())a.setAttribute('href','Results.html')});
 function go(href,ms){setTimeout(function(){location.href=href},reduce?0:ms)}
 function stagger(els,step,dur){if(reduce)return;els.forEach(function(el,i){el.style.animation='qp-pop '+(dur||.5)+'s cubic-bezier(.2,.9,.3,1.2) '+(i*step)+'ms backwards'})}
 var COLORS=['#FFD83D','#FF5FA2','#6A35FF','#BFE3FF','#B8F0D0'];
