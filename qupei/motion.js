@@ -26,7 +26,7 @@ function typeInto(set,text,speed,done){if(reduce){set(text);done&&done();return}
 
 /* 通用：内容逐个弹入 */
 var cols=$$(':scope > div').filter(function(d){var s=d.getAttribute('style')||'';return s.indexOf('flex-direction: column')>-1&&s.indexOf('position: absolute')<0});
-var chat=(page==='Chat'||page==='ChatLocked');
+var chat=(page==='Chat'||page==='ChatLocked'||page==='ChatIncoming'||page==='ChatDeclined');
 cols.forEach(function(c){stagger(Array.prototype.slice.call(c.children),chat?420:70)});
 
 /* 通用：单选 / 多选胶囊（事件委托，换一批后的新标签也生效） */
@@ -127,6 +127,16 @@ if(page==='ChatLocked'){
     if(sent<3){lim.textContent='对方回复之前，你最多可以发 3 条消息，已发 '+sent+' 条。对方回复后，就可以无限互相发了。';inp.placeholder='还可以发 '+(3-sent)+' 条'}
     else{lim.textContent='3 条已经发完。等对方回复后，就可以无限互相发了。';inp.placeholder='等对方回复后，就可以继续聊了';inp.disabled=true;btn.disabled=true;inp.style.background='#E3DBF5';btn.style.background='#E3DBF5';btn.style.color='#5E5678'}}
   btn.addEventListener('click',send3);inp.addEventListener('keydown',function(e){if(e.key==='Enter')send3()});
+}
+
+if(page==='ChatIncoming'){
+  /* 收到招呼：回复任意一句即解锁；或一键婉拒 */
+  var inp2=$('input[aria-label="消息输入框"]'),btn2=byText('button','发送'),card=$('#qp-decide'),list=card.parentElement;
+  function bubble(text,mine){var d=document.createElement('div');d.style.cssText=(mine?'align-self: flex-end; background: #6A35FF; color: #FFFFFF; border-radius: 18px 18px 4px 18px':'align-self: center; background: #E3DBF5; color: #5E5678; border-radius: 12px; font-size: 12px; text-align: center')+'; max-width: 270px; padding: '+(mine?'10px 14px; font-size: 15px':'6px 12px')+'; line-height: 1.5';d.textContent=text;if(!reduce)d.style.animation='qp-pop .35s cubic-bezier(.2,.9,.3,1.2)';list.appendChild(d)}
+  function reply(){var v=inp2.value.trim();if(!v)return;inp2.value='';if(card.parentElement){card.remove();bubble(v,true);bubble('已回复，现在可以自由聊天了',false);inp2.placeholder='说点什么'}else bubble(v,true)}
+  btn2.addEventListener('click',reply);inp2.addEventListener('keydown',function(e){if(e.key==='Enter')reply()});
+  $('#qp-decline').addEventListener('click',function(){card.remove();bubble('谢谢，暂时不太合适',true);bubble('你已婉拒，对方不能再给你发消息。这次算作已回复。',false);
+    inp2.disabled=true;btn2.disabled=true;inp2.placeholder='这次聊天已结束';inp2.style.background='#E3DBF5';btn2.style.background='#E3DBF5';btn2.style.color='#5E5678'});
 }
 
 if(page==='Chat'){
