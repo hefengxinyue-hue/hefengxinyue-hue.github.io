@@ -98,7 +98,9 @@ if(page==='Onboard2'){
   var fin=byText('a','开始趣配');fin.addEventListener('click',function(e){if(reduce)return;e.preventDefault();burst(fin);go('Main.html',520)});
 }
 
-if(page==='Onboard1'){
+if(page==='ProfileEdit'){var sv=byText('a','保存');sv.addEventListener('click',function(e){if(reduce)return;e.preventDefault();burst(sv);go('Me.html',450)})}
+
+if(page==='Onboard1'||page==='ProfileEdit'){
   var NAMES=['晒太阳的滑板','半糖去冰','周末不加班','路过的风','芝士就是力量','慢半拍选手','夜跑一号','草莓味汽水'],nick=$('#nick');
   byText('button','随机').addEventListener('click',function(){var n=0,t=setInterval(function(){nick.value=NAMES[Math.floor(Math.random()*NAMES.length)];if(++n>(reduce?0:10))clearInterval(t)},70)});
 }
