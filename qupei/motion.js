@@ -29,13 +29,14 @@ var cols=$$(':scope > div').filter(function(d){var s=d.getAttribute('style')||''
 var chat=(page==='Chat'||page==='ChatLocked');
 cols.forEach(function(c){stagger(Array.prototype.slice.call(c.children),chat?420:70)});
 
-/* 通用：单选 / 多选胶囊 */
+/* 通用：单选 / 多选胶囊（事件委托，换一批后的新标签也生效） */
 function paint(b,on){b.setAttribute('aria-pressed',on);b.style.border=on?'0':'1px solid #CFC5EA';b.style.background=on?'#1B1235':'#FFFFFF';b.style.color=on?'#FFFFFF':'#1B1235';b.style.fontWeight=on?'700':'400';if(on&&!reduce)b.style.animation='qp-bump .3s'}
-$$('button[aria-pressed]').forEach(function(b){b.addEventListener('click',function(){
-  b.style.animation='';
-  if(page==='Onboard2'){paint(b,b.getAttribute('aria-pressed')!=='true');var n=$$('button[aria-pressed="true"]').length,cta=byText('a','开始趣配');if(cta)cta.textContent=n?'选好了 '+n+' 个，开始趣配':'先不选，开始趣配'}
-  else{Array.prototype.forEach.call(b.parentElement.children,function(x){paint(x,x===b)})}
-})});
+function countSel(){var n=$$('button[aria-pressed="true"]').length,cta=byText('a','开始趣配');if(cta)cta.textContent=n?'选好了 '+n+' 个，开始趣配':'先不选，开始趣配'}
+screen.addEventListener('click',function(e){var b=e.target.closest('button[aria-pressed]');if(!b)return;b.style.animation='';
+  if(page==='Onboard2'){paint(b,b.getAttribute('aria-pressed')!=='true');countSel()}
+  else{Array.prototype.forEach.call(b.parentElement.children,function(x){paint(x,x===b)})}});
+function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function kids(el){return Array.prototype.slice.call(el.children)}
 
 /* 通用：开关 */
 $$('[role=switch]').forEach(function(sw){var track=sw.firstElementChild,knob=track.firstElementChild;
@@ -53,20 +54,28 @@ var cd=byText('span,div','剩 23:41');
 if(cd&&!cd.children.length){var pre=cd.textContent.split('剩')[0],left=23*3600+41*60;setInterval(function(){left--;var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;cd.textContent=pre+'剩 '+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s},1000)}
 
 if(page==='Main'){
-  var ta=$('#need');
-  $$('button').forEach(function(b){b.addEventListener('click',function(){
+  var ta=$('#need'),chips=$('#qp-chips');
+  var POOL=['吃美食','看电影','跑步','滑板','羽毛球','桌游','玩游戏','玩魔方','乐器','AI编程','创业','旅行','逛街','学语言','摄影','Citywalk','露营','爬山','骑行','剧本杀','看展','健身','探店','飞盘'];
+  var CC=['#FFFFFF','#FFD83D','#FFC2D6','#BFE3FF','#B8F0D0','#EBE3FF'],RR=[-2,1.5,-1,2,0,-1.5,1];
+  var shown=kids(chips).map(function(b){return b.textContent});
+  $('#qp-shuffle').addEventListener('click',function(){
+    shown=shuffled(POOL.filter(function(t){return shown.indexOf(t)<0})).slice(0,6);chips.innerHTML='';
+    shown.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='height: 44px; padding: 0 16px; border: 2px solid #1B1235; border-radius: 22px; background: '+CC[(i*5)%6]+'; font-size: 14px; font-weight: 500; color: #1B1235; transform: rotate('+RR[i%7]+'deg)';chips.appendChild(b)});
+    stagger(kids(chips),40,.3)});
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     var text='想找也喜欢「'+b.textContent+'」的搭子，同城优先，新手老手都可以';
     function fill(){typeInto(function(v){ta.value=v},text,22)}
     if(reduce||!b.animate){fill();return}
     var r=b.getBoundingClientRect(),t=ta.getBoundingClientRect(),c=b.cloneNode(true);
-    c.style.position='fixed';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.margin='0';c.style.zIndex=50;c.style.pointerEvents='none';document.body.appendChild(c);
+    c.style.position='fixed';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.margin='0';c.style.zIndex=50;c.style.pointerEvents='none';c.style.animation='none';document.body.appendChild(c);
     c.animate([{transform:'translate(0,0) rotate(0) scale(1)',opacity:1},{transform:'translate('+(t.left+40-r.left)+'px,'+(t.top+10-r.top)+'px) rotate(-18deg) scale(.5)',opacity:.2}],{duration:480,easing:'cubic-bezier(.5,-.3,.3,1)'}).onfinish=function(){c.remove();fill()};
-  })});
-  var ai=$('a[href="Confirm.html"]');
+  });
+  /* 近期版本没有确认页：AI 处理完直接进入搜索 */
+  var ai=$('a[href="Results.html"]:not(nav a)');
   ai.addEventListener('click',function(e){if(reduce)return;e.preventDefault();
     var o=document.createElement('div');o.className='qp-ai';o.innerHTML='<svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><div role="status"></div>';
-    screen.appendChild(o);var msgs=['正在读懂你的话…','提取话题和条件…','改写成一句礼貌的话…'],k=0,st=o.lastChild;st.textContent=msgs[0];
-    setInterval(function(){k++;if(msgs[k])st.textContent=msgs[k]},650);go('Confirm.html',2000)});
+    screen.appendChild(o);var msgs=['正在读懂你的话…','提取话题和条件…','开始帮你找同频的人…'],k=0,st=o.lastChild;st.textContent=msgs[0];
+    setInterval(function(){k++;if(msgs[k])st.textContent=msgs[k]},650);go('Results.html',2000)});
 }
 
 if(page==='Confirm'){
@@ -75,13 +84,23 @@ if(page==='Confirm'){
   var start=$('a[href="Results.html"]');start.addEventListener('click',function(e){if(reduce)return;e.preventDefault();burst(start);go('Results.html',520)});
 }
 
-if(page==='Onboard2'){var fin=byText('a','开始趣配');fin.addEventListener('click',function(e){if(reduce)return;e.preventDefault();burst(fin);go('Main.html',520)})}
+if(page==='Onboard2'){
+  var pool=$('#qp-pool');
+  var TAGS=['滑板','美食','摄影','羽毛球','电影','吉他','跑步','旅行','学语言','Citywalk','二次元','魔方','桌游','创业','做饭','露营','玩游戏','AI编程','飞盘','播客','手冲咖啡','爬山','骑行','游泳','瑜伽','剧本杀','看展','追剧','烘焙','钓鱼','滑雪','篮球','健身','读书','画画','唱歌','英语口语','养猫','探店','街舞'];
+  function mk(t,on){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='height: 44px; padding: 0 16px; border-radius: 22px; font-size: 14px';paint(b,on);b.style.animation='';return b}
+  /* 换一批：已选的保留，没选的换成新的 */
+  $('#qp-shuffle').addEventListener('click',function(){
+    var keep=$$('button[aria-pressed="true"]',pool).map(function(b){return b.textContent}),old=kids(pool).map(function(b){return b.textContent});
+    var rest=shuffled(TAGS.filter(function(t){return old.indexOf(t)<0})).slice(0,Math.max(4,16-keep.length));
+    pool.innerHTML='';keep.forEach(function(t){pool.appendChild(mk(t,true))});rest.forEach(function(t){pool.appendChild(mk(t,false))});
+    stagger(kids(pool).slice(keep.length),30,.3)});
+  var own=$('#own');byText('button','添加').addEventListener('click',function(){var v=own.value.trim();if(!v)return;own.value='';pool.insertBefore(mk(v,true),pool.firstChild);countSel()});
+  var fin=byText('a','开始趣配');fin.addEventListener('click',function(e){if(reduce)return;e.preventDefault();burst(fin);go('Main.html',520)});
+}
 
 if(page==='Onboard1'){
   var NAMES=['晒太阳的滑板','半糖去冰','周末不加班','路过的风','芝士就是力量','慢半拍选手','夜跑一号','草莓味汽水'],nick=$('#nick');
   byText('button','随机').addEventListener('click',function(){var n=0,t=setInterval(function(){nick.value=NAMES[Math.floor(Math.random()*NAMES.length)];if(++n>(reduce?0:10))clearInterval(t)},70)});
-  var avatar=$('div[aria-hidden="true"][style*="76px"]'),CH=['趣','配','搭','乐','同','玩'],ci=0;
-  byText('button','换一个').addEventListener('click',function(){ci++;avatar.textContent=CH[ci%CH.length];avatar.style.background=['#FFD83D','#FFC2D6','#BFE3FF','#B8F0D0','#D9C7FF'][ci%5];avatar.style.animation='none';void avatar.offsetWidth;if(!reduce)avatar.style.animation='qp-flip .5s cubic-bezier(.2,.9,.3,1.3)'});
 }
 
 if(page==='Results'){
@@ -98,8 +117,14 @@ if(page==='Profile'){
 }
 
 if(page==='ChatLocked'){
-  var tk=$('div[style*="318px"]');
-  if(tk&&!reduce){setTimeout(function(){tk.style.animation='qp-stamp .5s cubic-bezier(.3,1.4,.5,1) backwards'},0);tk.style.animationDelay='1.1s'}
+  /* 对方回复之前最多发 3 条 */
+  var inp=$('input[aria-label="消息输入框"]'),btn=byText('button','发送'),lim=$('#qp-limit'),sent=1;
+  function send3(){var v=inp.value.trim();if(!v||sent>=3)return;inp.value='';
+    var d=document.createElement('div');d.style.cssText='align-self: flex-end; max-width: 270px; background: #6A35FF; color: #FFFFFF; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 15px; line-height: 1.5';d.textContent=v;
+    if(!reduce)d.style.animation='qp-pop .35s cubic-bezier(.2,.9,.3,1.2)';lim.parentElement.insertBefore(d,lim);sent++;
+    if(sent<3){lim.textContent='对方回复之前，你最多可以发 3 条消息，已发 '+sent+' 条。对方回复后，就可以无限互相发了。';inp.placeholder='还可以发 '+(3-sent)+' 条'}
+    else{lim.textContent='3 条已经发完。等对方回复后，就可以无限互相发了。';inp.placeholder='等对方回复后，就可以继续聊了';inp.disabled=true;btn.disabled=true;inp.style.background='#E3DBF5';btn.style.background='#E3DBF5';btn.style.color='#5E5678'}}
+  btn.addEventListener('click',send3);inp.addEventListener('keydown',function(e){if(e.key==='Enter')send3()});
 }
 
 if(page==='Chat'){
