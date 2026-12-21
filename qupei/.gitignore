@@ -1,0 +1,13 @@
+# 密钥和本地配置，不要提交
+project.private.config.json
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# 依赖和构建产物
+node_modules/
+miniprogram_npm/
+dist/
+.DS_Store
