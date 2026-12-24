@@ -6,7 +6,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `index.html` 和其他 `.html` | 可点击的界面原型，共 20 张页面。线上地址：https://hefengxinyue-hue.github.io/qupei/ |
+| `index.html` 和其他 `.html` | 可点击的界面原型，共 24 张页面。线上地址：https://hefengxinyue-hue.github.io/qupei/ |
 | `motion.css`、`motion.js` | 原型里的动效和演示用的小交互 |
 | `DESIGN.md` | 设计说明：颜色、样式规则、页面清单、业务规则、动效清单、尚未确定的事项 |
 | `CLAUDE.md` | 给 Claude Code 的工作说明 |

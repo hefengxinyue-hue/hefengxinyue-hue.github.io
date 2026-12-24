@@ -24,10 +24,34 @@ function burst(el){
 }
 function typeInto(set,text,speed,done){if(reduce){set(text);done&&done();return} var i=0;(function step(){set(text.slice(0,++i)); if(i<text.length)setTimeout(step,speed||28); else done&&done()})()}
 
+/* 通用：轻提示和确认弹窗（小程序里用微信自带的样式） */
+function toast(text){var old=$('.qp-toast');if(old)old.remove();var t=document.createElement('div');t.className='qp-toast';t.setAttribute('role','status');t.textContent=text;screen.appendChild(t);setTimeout(function(){t.remove()},2000)}
+function modal(o,done){
+  var back=document.activeElement,m=document.createElement('div');m.className='qp-modal';
+  m.innerHTML='<div role="dialog" aria-modal="true" aria-labelledby="qp-modal-title"><div id="qp-modal-title"></div><p></p><input type="text"><div><button type="button"></button><button type="button"></button></div></div>';
+  var box=m.firstChild,inp=box.querySelector('input'),bs=box.querySelectorAll('button');
+  box.firstChild.textContent=o.title;
+  if(o.text)box.querySelector('p').textContent=o.text;else box.querySelector('p').remove();
+  if(o.placeholder){inp.placeholder=o.placeholder;inp.setAttribute('aria-label',o.placeholder)}else inp.remove();
+  bs[0].textContent=o.cancel||'取消';bs[1].textContent=o.ok;if(o.danger)bs[1].style.color='#C2255C';
+  function close(ok){m.remove();if(back&&back.focus)back.focus();done(ok,inp.value.trim())}
+  bs[0].addEventListener('click',function(){close(false)});bs[1].addEventListener('click',function(){close(true)});
+  m.addEventListener('keydown',function(e){if(e.key==='Escape')close(false)});
+  screen.appendChild(m);(o.placeholder?inp:bs[1]).focus();
+}
+
 /* 通用：内容逐个弹入 */
 var cols=$$(':scope > div').filter(function(d){var s=d.getAttribute('style')||'';return s.indexOf('flex-direction: column')>-1&&s.indexOf('position: absolute')<0});
 var chat=(page==='Chat'||page==='ChatLocked'||page==='ChatIncoming'||page==='ChatDeclined');
 cols.forEach(function(c){stagger(Array.prototype.slice.call(c.children),chat?420:70)});
+
+/* 注册 1：选「05 后」先确认已满 18 岁，确认过就不再问 */
+if(page==='Onboard1'){var adult=false;
+  screen.addEventListener('click',function(e){var b=e.target.closest('button[aria-pressed]');if(!b||adult||b.textContent!=='05后')return;e.stopPropagation();
+    modal({title:'确认年龄',text:'趣配仅限 18 岁以上使用。请确认：我已满 18 岁。',ok:'确认',cancel:'还没有'},function(ok){if(ok){adult=true;b.click()}})},true);
+  /* 注销之后再打开小程序 */
+  if(location.hash==='#closed'){var ob=cols[0];ob.innerHTML='<div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-size: 16px; font-weight: 900">账号已经注销</h1><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #5E5678">这个微信注销过账号，资料已经全部删除。30 天之后可以重新注册。</p></div>';ob.nextElementSibling.remove();return}
+}
 
 /* 通用：单选 / 多选胶囊（事件委托，换一批后的新标签也生效） */
 function paint(b,on){b.setAttribute('aria-pressed',on);b.style.border=on?'0':'1px solid #CFC5EA';b.style.background=on?'#1B1235':'#FFFFFF';b.style.color=on?'#FFFFFF':'#1B1235';b.style.fontWeight=on?'700':'400';if(on&&!reduce)b.style.animation='qp-bump .3s'}
@@ -98,7 +122,13 @@ if(page==='Onboard2'){
   var fin=byText('a','开始趣配');fin.addEventListener('click',function(e){if(reduce)return;e.preventDefault();burst(fin);go('Main.html',520)});
 }
 
-if(page==='ProfileEdit'){var sv=byText('a','保存');sv.addEventListener('click',function(e){if(reduce)return;e.preventDefault();burst(sv);go('Me.html',450)})}
+if(page==='ProfileEdit'){
+  /* 头像要先审核。没通过时这里写「上次的头像没有通过审核，换一张试试」 */
+  var av=$('#qp-avatar'),avNote=$('#qp-avatar-note');
+  byText('button','更换照片').addEventListener('click',function(){av.style.background='#BFE3FF';av.style.border='0';av.textContent='新';avNote.textContent='保存后要先审核，通过后别人才能看到'});
+  byText('button','用默认头像').addEventListener('click',function(){av.style.background='#EBE3FF';av.style.border='2px solid #1B1235';avNote.textContent='';
+    av.innerHTML='<svg width="48" height="31" viewBox="0 0 34 22"><circle cx="11" cy="11" r="9.5" fill="#6A35FF" stroke="#1B1235" stroke-width="2"/><circle cx="23" cy="11" r="9.5" fill="#FFD83D" stroke="#1B1235" stroke-width="2"/><path d="M17 3.63A9.5 9.5 0 0 1 17 18.37A9.5 9.5 0 0 1 17 3.63Z" fill="#FF5FA2" stroke="#1B1235" stroke-width="2"/></svg>'});
+  var sv=byText('a','保存');sv.addEventListener('click',function(e){if(reduce)return;e.preventDefault();burst(sv);go('Me.html',450)})}
 
 if(page==='Onboard1'||page==='ProfileEdit'){
   var NAMES=['晒太阳的滑板','半糖去冰','周末不加班','路过的风','芝士就是力量','慢半拍选手','夜跑一号','草莓味汽水'],nick=$('#nick');
@@ -160,10 +190,29 @@ if(page==='Follows'){document.addEventListener('click',function(e){if(e.target.c
 
 if(page==='Swap'){var cp=byText('button','复制');cp.addEventListener('click',function(){try{navigator.clipboard.writeText('luna_film_07')}catch(e){}cp.textContent='已复制 ✓';burst(cp);setTimeout(function(){cp.textContent='复制'},1600)})}
 
-if(page==='TagEdit'){var tb=$('#tb'),cnt=byText('div','/ 100');tb.addEventListener('input',function(){cnt.textContent=tb.value.length+' / 100'})}
+if(page==='TagEdit'){$$('[data-remove]').forEach(function(b){b.addEventListener('click',function(){b.parentElement.remove()})});
+  var tb=$('#tb'),cnt=byText('div','/ 100');tb.addEventListener('input',function(){cnt.textContent=tb.value.length+' / 100'})}
 
 if(page==='Blocklist'){$$('button').forEach(function(b){b.addEventListener('click',function(){var row=b.parentElement;if(reduce||!row.animate){row.remove();return}
   row.style.overflow='hidden';row.animate([{height:row.offsetHeight+'px',opacity:1},{height:'0px',opacity:0,paddingTop:0,paddingBottom:0}],{duration:350,easing:'ease-in'}).onfinish=function(){row.remove()}})})}
+
+if(page==='Account'){
+  var ex=$('#qp-export'),del=$('#qp-delete');
+  ex.addEventListener('click',function(){ex.textContent='正在整理…';setTimeout(function(){ex.textContent='一键复制我的资料';toast('内容已复制')},reduce?0:700)});
+  del.addEventListener('click',function(){modal({title:'确定要注销吗？',placeholder:'输入「注销」两个字确认',ok:'注销账号',danger:true},function(ok,word){
+    if(!ok)return;if(word!=='注销'){toast('没有注销。要先输入「注销」两个字');return}
+    del.textContent='正在注销…';searching(false);go('Onboard1.html#closed',900)})});
+}
+
+if(page==='Docs'){
+  /* 使用介绍、协议、关于我们共用一页，用网址里 # 后面的名字切换 */
+  var docs=$$('[data-doc]'),bar2=$('#qp-doc-title'),scroller=docs[0].parentElement;
+  function showDoc(){var name=location.hash.slice(1),d=docs.filter(function(x){return x.dataset.doc===name})[0]||docs[0];
+    docs.forEach(function(x){x.style.display=x===d?'flex':'none'});bar2.textContent=d.dataset.title;scroller.scrollTop=0;stagger(kids(d),70)}
+  addEventListener('hashchange',showDoc);showDoc();
+  $('a[aria-label="返回"]').addEventListener('click',function(e){if(history.length>1){e.preventDefault();history.back()}});
+  byText('button','查看隐私保护指引').addEventListener('click',function(){toast('小程序里会打开微信的《用户隐私保护指引》')});
+}
 
 if(page==='Push'&&!reduce){var note=$('div[style*="border-radius: 12px"]');if(note)note.style.animation='qp-drop .7s cubic-bezier(.2,.9,.3,1.3) 1s backwards'}
 })();
