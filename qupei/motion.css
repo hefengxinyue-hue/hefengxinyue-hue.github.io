@@ -1,4 +1,4 @@
-/* 趣配原型 · 动效 */
+/* 搜搭原型 · 动效 */
 @keyframes qp-pop{from{opacity:0;translate:0 18px;scale:.94}60%{scale:1.03}to{opacity:1;translate:0 0;scale:1}}
 @keyframes qp-drop{from{opacity:0;translate:0 -60px;scale:1.15}60%{translate:0 6px}to{opacity:1;translate:0 0;scale:1}}
 @keyframes qp-bump{0%{scale:1}40%{scale:1.18}100%{scale:1}}
@@ -16,26 +16,26 @@
 
 .qp-screen a,.qp-screen button{transition:scale .12s}
 .qp-screen a:active,.qp-screen button:active{scale:.94}
-.qp-screen nav a[style*="#FFD83D"]{animation:qp-bump .5s .15s backwards}
+.qp-screen nav a[style*="#FF7A14"]{animation:qp-bump .5s .15s backwards}
 .qp-screen [aria-label$="未读"]{animation:qp-bump 1.8s ease-in-out infinite}
 .qp-pulse{animation:qp-pulse 2.4s ease-out infinite}
 .qp-sweep{transform-origin:62px 62px;animation:qp-spin 3s linear infinite}
 .qp-dots{display:inline-flex;gap:4px;padding:4px 0}
-.qp-dots i{width:7px;height:7px;border-radius:50%;background:#8E86A8;animation:qp-dot 1s infinite}
+.qp-dots i{width:7px;height:7px;border-radius:50%;background:#9A8270;animation:qp-dot 1s infinite}
 .qp-dots i:nth-child(2){animation-delay:.15s}.qp-dots i:nth-child(3){animation-delay:.3s}
-.qp-ai{position:absolute;inset:0;z-index:20;background:rgba(27,18,53,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#fff;font-size:18px;font-weight:700;animation:qp-fade .25s}
-.qp-ai svg{animation:qp-spin 1.2s linear infinite;color:#FFD83D}
-.qp-wipe{position:absolute;inset:0;z-index:30;background:#1B1235;transition:clip-path .6s ease-in}
+.qp-ai{position:absolute;inset:0;z-index:20;background:rgba(30,20,16,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#fff;font-size:18px;font-weight:700;animation:qp-fade .25s}
+.qp-ai svg{animation:qp-spin 1.2s linear infinite;color:#FFCB2E}
+.qp-wipe{position:absolute;inset:0;z-index:30;background:#1E1410;transition:clip-path .6s ease-in}
 
-.qp-toast{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:41;max-width:260px;padding:12px 16px;border-radius:12px;background:rgba(27,18,53,.92);color:#fff;font-size:14px;line-height:1.5;text-align:center;animation:qp-fade .2s}
-.qp-modal{position:absolute;inset:0;z-index:40;background:rgba(27,18,53,.6);display:flex;align-items:center;justify-content:center;animation:qp-fade .2s}
+.qp-toast{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:41;max-width:260px;padding:12px 16px;border-radius:12px;background:rgba(30,20,16,.92);color:#fff;font-size:14px;line-height:1.5;text-align:center;animation:qp-fade .2s}
+.qp-modal{position:absolute;inset:0;z-index:40;background:rgba(30,20,16,.6);display:flex;align-items:center;justify-content:center;animation:qp-fade .2s}
 .qp-modal>div{width:300px;overflow:hidden;border-radius:12px;background:#fff;text-align:center;animation:qp-pop .3s cubic-bezier(.2,.9,.3,1.2)}
 .qp-modal>div>div:first-child{padding:24px 20px 0;font-size:17px;font-weight:700}
-.qp-modal p{margin:0;padding:12px 20px 0;font-size:15px;line-height:1.5;color:#5E5678}
-.qp-modal input{width:260px;height:44px;margin-top:14px;box-sizing:border-box;border:1px solid #CFC5EA;border-radius:8px;padding:0 12px;font-size:15px;background:#F3EEFF}
-.qp-modal>div>div:last-child{margin-top:24px;display:flex;border-top:1px solid #E3DBF5}
-.qp-modal button{flex:1;height:52px;border:0;background:#fff;color:#1B1235;font-size:16px;font-weight:700}
-.qp-modal button+button{border-left:1px solid #E3DBF5;color:#6A35FF}
+.qp-modal p{margin:0;padding:12px 20px 0;font-size:15px;line-height:1.5;color:#6E5646}
+.qp-modal input{width:260px;height:44px;margin-top:14px;box-sizing:border-box;border:1px solid #E6CDB2;border-radius:8px;padding:0 12px;font-size:15px;background:#FFF6EA}
+.qp-modal>div>div:last-child{margin-top:24px;display:flex;border-top:1px solid #F3E4D2}
+.qp-modal button{flex:1;height:52px;border:0;background:#fff;color:#1E1410;font-size:16px;font-weight:700}
+.qp-modal button+button{border-left:1px solid #F3E4D2;color:#B84300}
 
 body[data-page=Main] h1 span{animation:qp-wobble 2.6s ease-in-out infinite}
 body[data-page=Profile] svg[width="358"] circle:nth-of-type(1){animation:qp-slideL .8s .15s cubic-bezier(.2,.9,.3,1.2) backwards}
@@ -48,7 +48,7 @@ body[data-page=Profile] svg[width="358"] ~ div{animation:qp-pop .45s 1s backward
 body[data-page=ProfileFriend] svg[width="358"] ~ div{animation:qp-pop .45s 1s backwards}
 body[data-page=Stealth] svg[width="220"] circle[stroke-dasharray]{transform-origin:110px 110px;animation:qp-spin 40s linear infinite}
 body[data-page=Stealth] svg[width="220"] circle[r="76"]{animation-direction:reverse;animation-duration:28s}
-body[data-page=Stealth] svg[width="220"] rect,body[data-page=Stealth] svg[width="220"] circle[fill="#FFD83D"],body[data-page=Stealth] svg[width="220"] path{animation:qp-breathe 2.2s ease-in-out infinite alternate}
+body[data-page=Stealth] svg[width="220"] rect,body[data-page=Stealth] svg[width="220"] circle[fill="#FFCB2E"],body[data-page=Stealth] svg[width="220"] path{animation:qp-breathe 2.2s ease-in-out infinite alternate}
 body[data-page=Stealth] h1 span{animation:qp-breathe 2.2s ease-in-out infinite alternate}
 body[data-page=Actions] .qp-screen>div[style*="bottom: 0"]{animation:qp-up .45s cubic-bezier(.2,.9,.3,1.1)}
 

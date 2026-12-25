@@ -1,4 +1,4 @@
-# 趣配：给 Claude Code 的工作说明
+# 搜搭：给 Claude Code 的工作说明
 
 ## 开始之前
 
